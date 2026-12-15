@@ -25,3 +25,4 @@ export const totals = (invoice: Invoice): Totals => {
   const total = rule.inclusive ? discounted : add(discounted, tax);
   return { subtotal, discounted, tax, total };
 };
+// Spike: touched by a bot PR to test required code-owner reviews.

@@ -19,3 +19,4 @@ export const ruleFor = (region: string): TaxRule => {
 /** Tax owed on a net amount, or the tax portion of a gross amount for inclusive regions. */
 export const taxOn = (amount: Money, rule: TaxRule): Money =>
   rule.inclusive ? multiply(amount, rule.rate / (1 + rule.rate)) : multiply(amount, rule.rate);
+// Spike: touched by a bot PR to test required code-owner reviews.
