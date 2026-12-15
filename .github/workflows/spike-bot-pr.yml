@@ -1,0 +1,25 @@
+name: Spike - open a PR as github-actions[bot]
+on:
+  push:
+    branches: [spike/bot-pr-src]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: master, fetch-depth: 0 }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b spike/bot-pr
+          echo "// Spike: touched by a bot PR to test required code-owner reviews." >> src/format.ts
+          echo "// Spike: touched by a bot PR to test required code-owner reviews." >> src/invoice.ts
+          echo "// Spike: touched by a bot PR to test required code-owner reviews." >> src/tax.ts
+          git commit -am "Spike: bot-authored change for required-review testing"
+          git push -f origin spike/bot-pr
+          gh pr create --base master --head spike/bot-pr --title "Spike: bot-authored PR (required approvals test)" --body "Opened by github-actions[bot] so the code owner (@waterfausett) is not the author. Safe to close."
